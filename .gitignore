@@ -1,0 +1,17 @@
+node_modules/
+/dist/
+/dist-electron/
+/release/
+.gradle/
+android-companion/**/build/
+local.properties
+.env
+.env.*
+!.env.example
+*.log
+*.jks
+*.keystore
+*.pfx
+/native/**/*.obj
+/native/**/*.exp
+/native/**/*.lib

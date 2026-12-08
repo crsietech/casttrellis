@@ -1,0 +1,85 @@
+{
+  "name": "wireless-debug-connect",
+  "version": "1.0.2",
+  "description": "CastTrellis by CRSIE brings Android mirroring and camera streaming to Windows.",
+  "main": "dist-electron/main.cjs",
+  "author": {
+    "name": "CRSIE",
+    "url": "https://crsie.com/"
+  },
+  "homepage": "https://crsie.com/",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && npm run build:electron && electron .\"",
+    "build": "npm run build:renderer && npm run build:electron",
+    "build:renderer": "tsc --noEmit && vite build",
+    "build:electron": "esbuild electron/main.ts --bundle --platform=node --target=node22 --outfile=dist-electron/main.cjs --external:electron && esbuild electron/preload.ts --bundle --platform=node --target=node22 --outfile=dist-electron/preload.cjs --external:electron",
+    "package:win": "npm run build && electron-builder --win --x64",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@types/qrcode": "^1.5.6",
+    "lucide-react": "^0.475.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.9",
+    "@types/node": "^22.13.5",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "electron-builder": "^25.1.8",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.0.9",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.wirelessdebugconnect.app",
+    "productName": "CastTrellis",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/obs-plugin/phonelink-obs-plugin.dll",
+        "to": "native/obs-plugin/phonelink-obs-plugin.dll"
+      },
+      {
+        "from": "native/vcam/phonelink-vcam64.dll",
+        "to": "native/vcam/phonelink-vcam64.dll"
+      },
+      {
+        "from": "native/bridge/phonelink-shm-bridge.exe",
+        "to": "native/bridge/phonelink-shm-bridge.exe"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
