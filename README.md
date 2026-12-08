@@ -1,53 +1,53 @@
 # CastTrellis
 
-A modern Windows 10/11 desktop application built with **Electron**, **React**, **TypeScript**, **Vite**, and **Tailwind CSS** that simplifies Android Wireless Debugging (`adb`) and screen mirroring (`scrcpy`).
+CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mirrors and records the screen, and sends phone camera video to OBS Studio.
 
-Developed by [CRSIE](https://crsie.com/). CastTrellis uses [Genymobile scrcpy](https://github.com/Genymobile/scrcpy) for screen mirroring and Direct Camera.
+**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.2/CastTrellis-1.0.2-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
 
-## Features
+## Install on Windows
 
-- **Automatic Device Discovery**:
-  - Reads connected, offline, and unauthorized devices via `adb devices -l`.
-  - Discovers Android 11+ Wireless Debugging and pairing services via `adb mdns services`.
-  - Scans active local IPv4 subnets on configurable TCP ports with bounded concurrency and short timeouts.
-- **Wireless Pairing (`adb pair`)**:
-  - Dedicated **Pair Device** view with IP address, pairing port, and 6-digit pairing code inputs.
-  - Pairing codes are never stored or written to logs (redacted automatically).
-- **Wireless Connection (`adb connect`)**:
-  - Enforces separation between pairing port and connection port.
-  - Verifies connection state via `adb devices -l` and persists saved devices for one-click reconnection.
-  - Background auto-reconnection for dropped wireless devices (configurable in Settings).
-- **Screen Mirroring**:
-  - Auto-detects `adb.exe` and `scrcpy.exe` from the parent/app folder, `PATH`, or Android SDK, or lets you browse for them in Settings.
-  - Supports fullscreen, max resolution, video bitrate, max FPS, MP4 screen recording, stay-awake, turn-screen-off, always-on-top, and multi-device selection (`-s DEVICE_SERIAL`).
-- **Connection Diagnostics & History**:
-  - Detects missing binaries, ADB server down, offline/unauthorized devices, Wi-Fi subnet mismatches, pairing failures, and timeouts.
-  - One-click repair actions: Restart ADB, Disconnect All, Clear ADB Server State (preserving keys unless explicitly confirmed).
+1. On Windows 10 or 11 (64-bit), download and run the setup EXE. It installs CastTrellis for your Windows user and opens the app. The setup EXE is unsigned, so Windows may show a publisher warning.
+2. Download the [scrcpy Windows x64 ZIP](https://github.com/Genymobile/scrcpy/releases) and extract it to a permanent folder. Keep the files together. The official Windows bundle includes `scrcpy.exe` and `adb.exe`. You can also get ADB from [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
+3. In CastTrellis, open **Settings**. If the app does not detect the tools automatically, browse to `adb.exe` and `scrcpy.exe`, then save.
 
-## Security & Process Architecture
+For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.2/CastTrellis-1.0.2-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
 
-- All `adb` and `scrcpy` commands run exclusively in the Electron main process using `child_process.execFile` and `child_process.spawn` with `shell: false` and strict input validation (`isValidIPv4`, `isValidPort`, `isValidPairingCode`, `isValidSerial`).
-- Renderer runs with `contextIsolation: true`, `nodeIntegration: false`, and `sandbox: true`, communicating only through typed `contextBridge` IPC channels in `electron/preload.ts`.
+## Pair and connect your phone
 
-## Development & Build
+1. Connect the PC and phone to the same local network. Wireless debugging requires Android 11 or newer.
+2. On your phone, enable **Developer options**. On most phones, tap **Build number** seven times in **Settings → About phone**. Then open **Developer options → Wireless debugging** and turn it on.
+3. In CastTrellis, open **Pair Device**. On your phone, choose **Pair device with pairing code**. Enter the IP address, pairing port, and six-digit code shown in the phone's popup. Click **Pair Device**.
+4. Close the pairing popup on your phone. Read **IP address & port** on the main **Wireless debugging** screen. Enter that port in the connection step and connect. The pairing popup and the main screen provide separate port values.
+5. Confirm the phone appears in **Connected Devices**. For a USB connection, enable **USB debugging**, plug in a data cable, and approve the authorization prompt on your phone.
+
+## Mirror, record, or stream
+
+| What you want to do | Where to start |
+| --- | --- |
+| Mirror the Android screen | Open **Screen Mirroring**, select your phone, and start mirroring. Set resolution, bitrate, or FPS before starting if needed. |
+| Record the screen | Enable MP4 recording in **Screen Mirroring** before starting. Find saved files under **Recordings**. |
+| Stream the front or rear camera | Open **Camera Streaming → Direct Camera**, choose the connected phone and camera, then click **Start Camera Stream**. Direct Camera requires Android 12 or newer and a scrcpy build with camera support. |
+| Use the phone browser as a camera | Select **Browser WebRTC**, click **Start Local WebRTC Receiver**, then use **1-Click Open Camera on Phone**. Grant camera access on the phone and keep the browser open in the foreground. |
+| Send video to OBS Studio | In CastTrellis, open **OBS Studio** and install the native plugin. Start mirroring or camera streaming, then click **Start OBS Output**. Restart OBS if it was open and add **PhoneLink Screen** or **PhoneLink Camera** under **Sources**. For the virtual camera, use **Register Virtual Camera**, then add **Video Capture Device → PhoneLink Camera** in OBS. |
+
+## Troubleshooting
+
+- **Device is offline or missing.** Check that wireless debugging is on and both devices are on the same network. Recheck the connection port after a Wi-Fi change. For USB, unlock the phone and look for the debugging authorization prompt.
+- **Rear camera fails in Direct Camera.** Try a lower resolution or FPS, test the front camera, then try **Browser WebRTC** if the rear camera still fails. Camera support varies by phone and Android build.
+- **Camera freezes when you lock the phone.** Browser camera capture may pause when the browser is backgrounded or the phone locks. Keep the phone unlocked for Browser WebRTC. For screen-off streaming, test Direct Camera on your device, since phone firmware determines what works.
+- **OBS source is blank.** Confirm the preview works in CastTrellis, click **Start OBS Output**, and restart OBS after installing the plugin.
+
+## Build from source
+
+CastTrellis uses Electron, React, TypeScript, and Vite. With Node.js and npm installed, run these commands from the repository root.
 
 ```powershell
-cd wireless-debug-connect
-npm install
+npm ci
 npm run typecheck
 npm run build
-```
-
-To run in development mode:
-
-```powershell
 npm run dev
 ```
 
-To package the Windows x64 portable executable and NSIS installer:
+Run `npm run package:win` to build Windows x64 packages into `release/`. The packaging configuration uses the native OBS, virtual-camera, and bridge files listed in `package.json`.
 
-```powershell
-npm run package:win
-```
-
-Output binaries are generated in `wireless-debug-connect/release/`.
+CastTrellis uses [Genymobile scrcpy](https://github.com/Genymobile/scrcpy) for screen mirroring and Direct Camera. ADB, scrcpy, and OBS Studio are separate projects.
