@@ -1,6 +1,6 @@
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import path from 'node:path';
-import { APP_NAME, CRSIE_WEBSITE } from '../src/branding';
+import { APP_NAME, CRSIE_WEBSITE, CRSIE_CONTACT_URL } from '../src/branding';
 import type {
   AndroidDevice,
   AppSettings,
@@ -100,9 +100,9 @@ function createWindow(): void {
   });
 
   mainWindow.webContents.setWindowOpenHandler(({ frameName, url }) => {
-    if (url === CRSIE_WEBSITE) {
-      void shell.openExternal(CRSIE_WEBSITE).catch((error: Error) => {
-        addLog('warn', 'system', `Could not open the CRSIE website: ${error.message}`);
+    if (url === CRSIE_WEBSITE || url === CRSIE_CONTACT_URL) {
+      void shell.openExternal(url).catch((error: Error) => {
+        addLog('warn', 'system', `Could not open the CRSIE link: ${error.message}`);
       });
       return { action: 'deny' };
     }
