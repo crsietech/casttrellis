@@ -2,7 +2,7 @@
 
 CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mirrors and records the screen, and sends phone camera video to OBS Studio.
 
-**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.2/CastTrellis-1.0.2-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
+**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.3/CastTrellis-1.0.3-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
 
 ## Install on Windows
 
@@ -10,7 +10,7 @@ CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mi
 2. Download the [scrcpy Windows x64 ZIP](https://github.com/Genymobile/scrcpy/releases) and extract it to a permanent folder. Keep the files together. The official Windows bundle includes `scrcpy.exe` and `adb.exe`. You can also get ADB from [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
 3. In CastTrellis, open **Settings**. If the app does not detect the tools automatically, browse to `adb.exe` and `scrcpy.exe`, then save.
 
-For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.2/CastTrellis-1.0.2-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
+For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.3/CastTrellis-1.0.3-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
 
 ## Pair and connect your phone
 
@@ -51,3 +51,7 @@ npm run dev
 Run `npm run package:win` to build Windows x64 packages into `release/`. The packaging configuration uses the native OBS, virtual-camera, and bridge files listed in `package.json`.
 
 CastTrellis uses [Genymobile scrcpy](https://github.com/Genymobile/scrcpy) for screen mirroring and Direct Camera. ADB, scrcpy, and OBS Studio are separate projects.
+
+## Contact us
+
+For support, feedback, or questions about CastTrellis, email [crsietech@gmail.com](mailto:crsietech@gmail.com) or visit [CRSIE](https://crsie.com/).
