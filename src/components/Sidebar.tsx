@@ -11,8 +11,9 @@ import {
   History,
   Settings,
   ExternalLink,
+  Mail,
 } from 'lucide-react';
-import { APP_NAME, CRSIE_WEBSITE } from '../branding';
+import { APP_NAME, CRSIE_WEBSITE, CRSIE_EMAIL, CRSIE_CONTACT_URL } from '../branding';
 
 export type NavTab =
   | 'dashboard'
@@ -114,6 +115,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
           className="mb-2 inline-flex items-center gap-1 font-medium text-slate-700 hover:text-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
         >
           Developed by CRSIE <ExternalLink className="size-3" aria-hidden="true" />
+        </a>
+        <a
+          href={CRSIE_CONTACT_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mb-2 flex items-start gap-2 font-medium text-slate-700 hover:text-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+        >
+          <Mail className="size-4 shrink-0" aria-hidden="true" />
+          <span className="min-w-0">
+            <span className="block">Contact us</span>
+            <span className="block break-all font-normal text-slate-500">{CRSIE_EMAIL}</span>
+          </span>
         </a>
         <p className="mt-0.5">Windows 10/11 • 64-bit</p>
       </div>
