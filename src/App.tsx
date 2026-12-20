@@ -348,11 +348,13 @@ export const App: React.FC = () => {
     }
   };
 
+  const hasNativeObs = systemStatus?.platform === 'win32';
   const connectedCount = devices.filter((d) => d.status === 'connected').length;
 
   return (
     <div className="h-screen w-screen overflow-hidden flex bg-slate-50 text-slate-900">
       <Sidebar
+        platform={systemStatus?.platform}
         activeTab={activeTab}
         onSelectTab={setActiveTab}
         connectedCount={connectedCount}
@@ -479,7 +481,7 @@ export const App: React.FC = () => {
             onChangeOptions={setScrcpyOptions}
             onStartScrcpy={handleStartScrcpy}
             onStopScrcpy={handleStopScrcpy}
-            onToggleObsScreen={async (enable) => {
+            onToggleObsScreen={hasNativeObs ? async (enable) => {
               const res = enable
                 ? await window.wirelessDebug.startObsOutput({
                     screen: true,
@@ -491,7 +493,7 @@ export const App: React.FC = () => {
                   });
               if (res.data) setObsStatus(res.data);
               showToast(res.ok, res.message);
-            }}
+            } : undefined}
             onSelectRecordFolder={() => window.wirelessDebug.selectRecordFolder()}
           />
         )}
@@ -509,7 +511,7 @@ export const App: React.FC = () => {
             runningCameraSerials={runningCameraSerials}
             webrtcStatus={webrtcStatus}
             obsCameraActive={Boolean(obsStatus?.cameraOutputActive)}
-            onEnableObsCamera={() => {
+            onEnableObsCamera={hasNativeObs ? () => {
               if (!obsStatus?.cameraOutputActive) {
                 void window.wirelessDebug
                   .startObsOutput({
@@ -520,7 +522,7 @@ export const App: React.FC = () => {
                     if (res.data) setObsStatus(res.data);
                   });
               }
-            }}
+            } : undefined}
             onRefreshCameras={async (serial) => {
               const res = await window.wirelessDebug.listDeviceCameras(serial);
               showToast(res.ok, res.message);
@@ -566,7 +568,7 @@ export const App: React.FC = () => {
           />
         </div>
 
-        {activeTab === 'obs' && (
+        {activeTab === 'obs' && hasNativeObs && (
           <ObsStudioView
             obsStatus={obsStatus}
             busy={busy}
