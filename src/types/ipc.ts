@@ -144,6 +144,7 @@ export interface AppSettings {
 }
 
 export interface SystemStatus {
+  platform: string;
   adbAvailable: boolean;
   adbPath: string;
   adbVersion: string;
