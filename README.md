@@ -2,15 +2,15 @@
 
 CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mirrors and records the screen, and sends phone camera video to OBS Studio.
 
-**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.3/CastTrellis-1.0.3-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
+**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.4/CastTrellis-1.0.4-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
 
 ## Install on Windows
 
 1. On Windows 10 or 11 (64-bit), download and run the setup EXE. It installs CastTrellis for your Windows user and opens the app. The setup EXE is unsigned, so Windows may show a publisher warning.
-2. Download the [scrcpy Windows x64 ZIP](https://github.com/Genymobile/scrcpy/releases) and extract it to a permanent folder. Keep the files together. The official Windows bundle includes `scrcpy.exe` and `adb.exe`. You can also get ADB from [Android SDK Platform-Tools](https://developer.android.com/tools/releases/platform-tools).
-3. In CastTrellis, open **Settings**. If the app does not detect the tools automatically, browse to `adb.exe` and `scrcpy.exe`, then save.
+2. If you downloaded a bundled build, CastTrellis detects ADB and scrcpy automatically. The tools are available offline after installation.
+3. If your build requires external tools, extract the [official scrcpy Windows x64 ZIP](https://github.com/Genymobile/scrcpy/releases). If detection fails, select both executables in CastTrellis **Settings** and save.
 
-For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.3/CastTrellis-1.0.3-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
+For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.4/CastTrellis-1.0.4-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
 
 ## Pair and connect your phone
 
@@ -49,6 +49,8 @@ npm run dev
 ```
 
 Run `npm run package:win` to build Windows x64 packages into `release/`. The packaging configuration uses the native OBS, virtual-camera, and bridge files listed in `package.json`.
+
+Run `npm run package:win:bundled` to include ADB and scrcpy in the Windows x64 installer and portable executable. The build fetches and verifies the official scrcpy v5.0.1 Windows x64 ZIP, then writes to `release/bundled/`. To reuse an archive, set `CASTTRELLIS_SCRCPY_ARCHIVE` to its path before building. See [third-party notices and sources](THIRD-PARTY-SCRCPY.md).
 
 CastTrellis uses [Genymobile scrcpy](https://github.com/Genymobile/scrcpy) for screen mirroring and Direct Camera. ADB, scrcpy, and OBS Studio are separate projects.
 
