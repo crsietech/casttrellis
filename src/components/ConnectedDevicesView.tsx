@@ -54,7 +54,7 @@ export const ConnectedDevicesView: React.FC<ConnectedDevicesViewProps> = ({
           <Smartphone className="w-9 h-9 text-slate-400 mx-auto mb-3" />
           <h3 className="text-sm font-semibold text-slate-800">No devices currently attached</h3>
           <p className="text-xs text-slate-500 mt-1">
-            Pair or connect a device from the Dashboard, Discover Devices, or Pair Device tab.
+            Connect with a USB data cable and approve USB debugging on the phone, or open Pair Device for Wi-Fi.
           </p>
         </div>
       ) : (

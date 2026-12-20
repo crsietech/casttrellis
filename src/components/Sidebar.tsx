@@ -28,6 +28,7 @@ export type NavTab =
   | 'settings';
 
 interface SidebarProps {
+  platform?: string;
   activeTab: NavTab;
   onSelectTab: (tab: NavTab) => void;
   connectedCount: number;
@@ -48,6 +49,7 @@ const NAV_ITEMS: Array<{ id: NavTab; label: string; icon: React.ComponentType<{ 
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({
+  platform,
   activeTab,
   onSelectTab,
   connectedCount,
@@ -67,7 +69,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         </div>
 
         <nav className="p-3 space-y-1">
-          {NAV_ITEMS.map((item) => {
+          {NAV_ITEMS.filter((item) => item.id !== 'obs' || platform === 'win32').map((item) => {
             const Icon = item.icon;
             const isActive = activeTab === item.id;
             const badge =
@@ -128,7 +130,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <span className="block break-all font-normal text-slate-500">{CRSIE_EMAIL}</span>
           </span>
         </a>
-        <p className="mt-0.5">Windows 10/11 • 64-bit</p>
+        <p className="mt-0.5">{platform === 'darwin' ? 'macOS' : platform === 'linux' ? 'Linux' : 'Windows'}</p>
       </div>
     </aside>
   );
