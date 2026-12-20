@@ -1,6 +1,6 @@
 {
   "name": "wireless-debug-connect",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "CastTrellis by CRSIE brings Android mirroring and camera streaming to Windows.",
   "main": "dist-electron/main.cjs",
   "author": {
@@ -16,7 +16,8 @@
     "build:electron": "esbuild electron/main.ts --bundle --platform=node --target=node22 --outfile=dist-electron/main.cjs --external:electron && esbuild electron/preload.ts --bundle --platform=node --target=node22 --outfile=dist-electron/preload.cjs --external:electron",
     "package:win": "npm run build && electron-builder --win --x64",
     "typecheck": "tsc --noEmit",
-    "package:win:bundled": "npm run build && node package-windows-bundled.cjs"
+    "package:win:bundled": "npm run build && node package-windows-bundled.cjs",
+    "package:desktop:bundled": "npm run build && node package-windows-bundled.cjs"
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",
@@ -81,6 +82,17 @@
           ]
         }
       ]
+    },
+    "mac": {
+      "target": "zip",
+      "artifactName": "CastTrellis-${version}-macOS-${arch}.${ext}",
+      "category": "public.app-category.utilities"
+    },
+    "linux": {
+      "target": "AppImage",
+      "artifactName": "CastTrellis-${version}-Linux-${arch}.${ext}",
+      "category": "Utility",
+      "icon": "public/casttrellis.png"
     }
   }
 }

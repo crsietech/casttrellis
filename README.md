@@ -12,13 +12,19 @@ CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mi
 
 For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.4/CastTrellis-1.0.4-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
 
+## macOS and Linux builds
+
+The bundled macOS ZIP targets Apple Silicon and Intel. The bundled Linux AppImage targets x64. These builds include platform-specific versions of ADB and scrcpy. The OBS native plugin and virtual camera require Windows.
+
+The [desktop builds workflow](https://github.com/crsietech/casttrellis/actions/workflows/desktop-builds.yml) builds and checks the packages on each host. macOS workflow builds are unsigned. On Linux, your distribution may require Android USB device rules to grant ADB access to the phone.
+
 ## Pair and connect your phone
 
 1. Connect the PC and phone to the same local network. Wireless debugging requires Android 11 or newer.
 2. On your phone, enable **Developer options**. On most phones, tap **Build number** seven times in **Settings → About phone**. Then open **Developer options → Wireless debugging** and turn it on.
 3. In CastTrellis, open **Pair Device**. On your phone, choose **Pair device with pairing code**. Enter the IP address, pairing port, and six-digit code shown in the phone's popup. Click **Pair Device**.
 4. Close the pairing popup on your phone. Read **IP address & port** on the main **Wireless debugging** screen. Enter that port in the connection step and connect. The pairing popup and the main screen provide separate port values.
-5. Confirm the phone appears in **Connected Devices**. For a USB connection, enable **USB debugging**, plug in a data cable, and approve the authorization prompt on your phone.
+5. Confirm the phone appears in **Connected Devices**. For USB, enable **USB debugging**, connect a data cable, unlock your phone, and approve the debugging prompt. CastTrellis updates **Connected Devices** automatically after a USB change.
 
 ## Mirror, record, or stream
 
@@ -51,6 +57,8 @@ npm run dev
 Run `npm run package:win` to build Windows x64 packages into `release/`. The packaging configuration uses the native OBS, virtual-camera, and bridge files listed in `package.json`.
 
 Run `npm run package:win:bundled` to include ADB and scrcpy in the Windows x64 installer and portable executable. The build fetches and verifies the official scrcpy v5.0.1 Windows x64 ZIP, then writes to `release/bundled/`. To reuse an archive, set `CASTTRELLIS_SCRCPY_ARCHIVE` to its path before building. See [third-party notices and sources](THIRD-PARTY-SCRCPY.md).
+
+Run `npm run package:desktop:bundled` on a supported macOS or Linux host to build for its platform and architecture.
 
 CastTrellis uses [Genymobile scrcpy](https://github.com/Genymobile/scrcpy) for screen mirroring and Direct Camera. ADB, scrcpy, and OBS Studio are separate projects.
 

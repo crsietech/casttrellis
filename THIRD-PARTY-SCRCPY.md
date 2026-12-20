@@ -1,6 +1,6 @@
 # Bundled scrcpy and ADB
 
-The optional Windows x64 bundle ships the unmodified Genymobile scrcpy v5.0.1 Windows archive contents. CastTrellis launches ADB and scrcpy as separate processes. The original scrcpy LICENSE.txt accompanies the tools.
+The optional bundles ship the unmodified Genymobile scrcpy v5.0.1 archive contents for each platform. CastTrellis launches ADB and scrcpy as separate processes. The original scrcpy license accompanies the tools.
 
 | Component | Exact upstream source or release | License |
 | --- | --- | --- |
@@ -11,4 +11,4 @@ The optional Windows x64 bundle ships the unmodified Genymobile scrcpy v5.0.1 Wi
 | SDL 3.4.18 | [Source](https://github.com/libsdl-org/SDL/archive/refs/tags/release-3.4.18.tar.gz) and [build configuration](https://github.com/Genymobile/scrcpy/blob/v5.0.1/app/deps/sdl.sh) | Zlib |
 | libusb 1.0.30 | [Source](https://github.com/libusb/libusb/archive/refs/tags/v1.0.30.tar.gz) and [build configuration](https://github.com/Genymobile/scrcpy/blob/v5.0.1/app/deps/libusb.sh) | LGPL-2.1-or-later |
 
-The FFmpeg and libusb shared libraries can be replaced with compatible builds. The Windows binaries are in the [official scrcpy release](https://github.com/Genymobile/scrcpy/releases/tag/v5.0.1).
+The Windows FFmpeg and libusb shared libraries can be replaced with compatible builds. For the static macOS and Linux distributions, the corresponding build scripts and dependency sources are linked above. The binaries are in the [official scrcpy release](https://github.com/Genymobile/scrcpy/releases/tag/v5.0.1).
