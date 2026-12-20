@@ -161,6 +161,7 @@ async function getSystemStatus(): Promise<SystemStatus> {
   ]);
 
   return {
+    platform: process.platform,
     adbAvailable: Boolean(adbPath),
     adbPath: adbPath ?? '',
     adbVersion,
@@ -179,13 +180,25 @@ function setupAutoReconnect(): void {
   }
 
   const settings = loadSettings();
-  if (!settings.autoReconnect) return;
-
-  const intervalMs = Math.max(5000, (settings.reconnectIntervalSec || 10) * 1000);
+  let lastUsbDevices = '[]';
+  let polling = false;
+  let lastReconnect = 0;
+  const reconnectInterval = Math.max(5000, (settings.reconnectIntervalSec || 10) * 1000);
   autoReconnectTimer = setInterval(async () => {
+    if (polling || BrowserWindow.getAllWindows().length === 0) return;
+    polling = true;
     try {
       const running = getRunningScrcpySerials();
       const current = await refreshAllDevices(running, false);
+      const usbDevices = JSON.stringify(current
+        .filter((device) => device.connectionType === 'usb')
+        .map(({ serial, status }) => [serial, status]).sort());
+      if (usbDevices !== lastUsbDevices) {
+        lastUsbDevices = usbDevices;
+        broadcastDevices(current);
+      }
+      if (!settings.autoReconnect || Date.now() - lastReconnect < reconnectInterval) return;
+      lastReconnect = Date.now();
       const offlineDevices = current.filter(
         (d) =>
           d.status === 'offline' &&
@@ -212,8 +225,10 @@ function setupAutoReconnect(): void {
       broadcastDevices(updated);
     } catch {
       // Ignore background poll errors
+    } finally {
+      polling = false;
     }
-  }, intervalMs);
+  }, 3000);
 }
 
 function registerIpcHandlers(): void {
@@ -229,10 +244,11 @@ function registerIpcHandlers(): void {
   });
 
   ipcMain.handle('dialog:selectExecutable', async (_event, kind: 'adb' | 'scrcpy') => {
+    const windows = process.platform === 'win32';
     const res = await dialog.showOpenDialog({
-      title: `Select ${kind === 'adb' ? 'adb.exe' : 'scrcpy.exe'}`,
+      title: 'Select ' + kind + (windows ? '.exe' : ''),
       properties: ['openFile'],
-      filters: [{ name: 'Windows Executable', extensions: ['exe'] }],
+      ...(windows ? { filters: [{ name: 'Windows Executable', extensions: ['exe'] }] } : {}),
     });
     if (res.canceled || res.filePaths.length === 0) return null;
     return res.filePaths[0];
