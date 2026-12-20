@@ -21,8 +21,8 @@ export async function runDiagnostics(): Promise<DiagnosticIssue[]> {
       code: 'ADB_MISSING',
       severity: 'error',
       title: 'ADB Executable Missing',
-      description: 'adb.exe could not be located automatically.',
-      cause: 'Android Platform Tools (adb.exe) is not in the app directory, parent directory, or system PATH.',
+      description: 'ADB could not be located automatically.',
+      cause: 'ADB is missing from the bundled tools, configured location, and system PATH.',
       repairAction: 'open_settings',
       repairLabel: 'Configure ADB Path',
     });
@@ -34,8 +34,8 @@ export async function runDiagnostics(): Promise<DiagnosticIssue[]> {
       code: 'SCRCPY_MISSING',
       severity: 'error',
       title: 'scrcpy Executable Missing',
-      description: 'The scrcpy.exe dependency was not found.',
-      cause: 'scrcpy.exe is not in the expected folder or PATH.',
+      description: 'The scrcpy executable was not found.',
+      cause: 'scrcpy is missing from the bundled tools, configured location, and system PATH.',
       repairAction: 'open_settings',
       repairLabel: 'Configure scrcpy Path',
     });
@@ -48,7 +48,7 @@ export async function runDiagnostics(): Promise<DiagnosticIssue[]> {
       code: 'NO_LOCAL_NETWORK',
       severity: 'error',
       title: 'No Active Local Network',
-      description: 'Windows did not report an active IPv4 Wi-Fi or Ethernet interface.',
+      description: 'No active IPv4 Wi-Fi or Ethernet interface was found.',
       cause: 'PC is disconnected from Wi-Fi/LAN, which prevents Wireless Debugging discovery and connection.',
     });
   }

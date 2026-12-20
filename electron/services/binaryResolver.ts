@@ -15,7 +15,27 @@ function fileExists(p: string): boolean {
   }
 }
 
+function isExecutable(file: string): boolean {
+  if (!fileExists(file)) return false;
+  if (process.platform === 'win32') return true;
+  try {
+    fs.accessSync(file, fs.constants.X_OK);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 async function findInPath(exeName: string): Promise<string | null> {
+  if (process.platform !== 'win32') {
+    const directories = (process.env.PATH ?? '').split(path.delimiter).filter(path.isAbsolute);
+    const fallback = ['/opt/homebrew/bin', '/usr/local/bin', '/opt/local/bin', '/usr/bin'];
+    for (const dir of [...directories, ...fallback]) {
+      const candidate = path.join(dir, exeName);
+      if (isExecutable(candidate)) return candidate;
+    }
+    return null;
+  }
   try {
     const { stdout } = await execFileAsync('where.exe', [exeName], {
       windowsHide: true,
@@ -26,7 +46,7 @@ async function findInPath(exeName: string): Promise<string | null> {
       .map((l) => l.trim())
       .filter(Boolean);
     for (const line of lines) {
-      if (fileExists(line)) return line;
+      if (isExecutable(line)) return line;
     }
     return null;
   } catch {
@@ -58,16 +78,30 @@ export async function resolveBinary(
   kind: 'adb' | 'scrcpy',
   configuredPath?: string
 ): Promise<string | null> {
-  const exeName = kind === 'adb' ? 'adb.exe' : 'scrcpy.exe';
+  const exeName = process.platform === 'win32' ? kind + '.exe' : kind;
 
   // 1. User-configured path
-  if (configuredPath && fileExists(configuredPath.trim())) {
+  if (configuredPath && isExecutable(configuredPath.trim())) {
     return configuredPath.trim();
   }
 
   // 2. Prefer the packaged tools after any explicit user override.
   const bundled = path.join(process.resourcesPath, 'scrcpy-tools', exeName);
-  if (fileExists(bundled)) return bundled;
+  if (isExecutable(bundled)) return bundled;
+
+  if (process.platform !== 'win32') {
+    if (kind === 'adb') {
+      const sdkRoots = [process.env.ANDROID_HOME, process.env.ANDROID_SDK_ROOT,
+        path.join(os.homedir(), 'Library', 'Android', 'sdk'),
+        path.join(os.homedir(), 'Android', 'Sdk')];
+      for (const root of sdkRoots) {
+        if (!root || !path.isAbsolute(root)) continue;
+        const candidate = path.join(root, 'platform-tools', exeName);
+        if (isExecutable(candidate)) return candidate;
+      }
+    }
+    return findInPath(exeName);
+  }
 
   // 3. Candidate local directories (next to executable, app root, parent folder)
   const appPath = app.getAppPath();

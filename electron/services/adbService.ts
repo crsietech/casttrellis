@@ -138,7 +138,7 @@ export async function getAdbDevices(runningScrcpySerials: Set<string>): Promise<
     if (parts.length < 2) continue;
 
     const serial = parts[0];
-    const state = parts[1];
+    const state = parts[1] === 'no' && parts[2] === 'permissions' ? 'unauthorized' : parts[1];
     const status = mapAdbState(state);
 
     let modelHint = '';
