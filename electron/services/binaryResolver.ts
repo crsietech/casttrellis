@@ -65,7 +65,11 @@ export async function resolveBinary(
     return configuredPath.trim();
   }
 
-  // 2. Candidate local directories (next to executable, app root, parent folder)
+  // 2. Prefer the packaged tools after any explicit user override.
+  const bundled = path.join(process.resourcesPath, 'scrcpy-tools', exeName);
+  if (fileExists(bundled)) return bundled;
+
+  // 3. Candidate local directories (next to executable, app root, parent folder)
   const appPath = app.getAppPath();
   const execDir = path.dirname(process.execPath);
   const candidates = [
@@ -100,11 +104,11 @@ export async function resolveBinary(
     }
   }
 
-  // 3. System PATH
+  // 4. System PATH
   const inPath = await findInPath(exeName);
   if (inPath) return inPath;
 
-  // 4. Search common user folders (Desktop, Downloads, Documents) for scrcpy* / platform-tools*
+  // 5. Search common user folders (Desktop, Downloads, Documents) for scrcpy* / platform-tools*
   const searchRoots = [
     path.join(os.homedir(), 'Desktop'),
     path.join(os.homedir(), 'Downloads'),
