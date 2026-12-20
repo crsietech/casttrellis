@@ -1,0 +1,63 @@
+name: CastTrellis desktop builds
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/desktop-builds.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            name: macOS-arm64
+            arch: arm64
+            asset: '*.zip'
+          - runner: macos-15-intel
+            name: macOS-x64
+            arch: x64
+            asset: '*.zip'
+          - runner: ubuntu-24.04
+            name: Linux-x64
+            arch: x64
+            asset: '*.AppImage'
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Check target architecture
+        run: node -e "if (process.arch !== process.argv[1]) process.exit(1)" "${{ matrix.arch }}"
+      - run: npm ci
+      - name: Build with ADB and scrcpy
+        run: npm run package:desktop:bundled
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Check tools in packaged application
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            resources="$(find release/bundled -type d -name scrcpy-tools -print -quit)"
+          else
+            resources="release/bundled/linux-unpacked/resources/scrcpy-tools"
+          fi
+          test -x "$resources/adb"
+          test -x "$resources/scrcpy"
+          test -s "$resources/scrcpy-server"
+          "$resources/adb" version
+          "$resources/scrcpy" --version
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CastTrellis-${{ matrix.name }}
+          path: release/bundled/${{ matrix.asset }}
+          if-no-files-found: error
