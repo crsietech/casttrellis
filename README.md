@@ -2,7 +2,7 @@
 
 CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mirrors and records the screen, and sends phone camera video to OBS Studio.
 
-**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.4/CastTrellis-1.0.4-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
+**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.5/CastTrellis-1.0.5-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
 
 ## Install on Windows
 
@@ -10,11 +10,17 @@ CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mi
 2. If you downloaded a bundled build, CastTrellis detects ADB and scrcpy automatically. The tools are available offline after installation.
 3. If your build requires external tools, extract the [official scrcpy Windows x64 ZIP](https://github.com/Genymobile/scrcpy/releases). If detection fails, select both executables in CastTrellis **Settings** and save.
 
-For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.4/CastTrellis-1.0.4-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
+For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.5/CastTrellis-1.0.5-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
 
 ## macOS and Linux builds
 
-The bundled macOS ZIP targets Apple Silicon and Intel. The bundled Linux AppImage targets x64. These builds include platform-specific versions of ADB and scrcpy. The OBS native plugin and virtual camera require Windows.
+Download the package for your computer under [CastTrellis v1.0.5 release assets](https://github.com/crsietech/casttrellis/releases/tag/v1.0.5).
+
+- **macOS Apple Silicon:** Extract the arm64 ZIP and open CastTrellis.
+- **macOS Intel:** Extract the x64 ZIP and open CastTrellis.
+- **Linux x64:** Make the AppImage executable and run it.
+
+These builds include platform-specific versions of ADB and scrcpy. The OBS native plugin and virtual camera require Windows.
 
 The [desktop builds workflow](https://github.com/crsietech/casttrellis/actions/workflows/desktop-builds.yml) builds and checks the packages on each host. macOS workflow builds are unsigned. On Linux, your distribution may require Android USB device rules to grant ADB access to the phone.
 
