@@ -1,0 +1,41 @@
+name: Package unsigned macOS ZIPs on Linux
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  mac:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [arm64, x64]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node package-windows-bundled.cjs --publish never
+        env:
+          CASTTRELLIS_MAC_ARCH: ${{ matrix.arch }}
+      - name: Verify archive, permissions and Mach-O architecture
+        run: |
+          set -euo pipefail
+          unzip -q release/bundled/*.zip -d check
+          app=check/CastTrellis.app/Contents
+          tools="$app/Resources/scrcpy-tools"
+          test -s "$app/Resources/app.asar"
+          test -s "$tools/scrcpy-server"
+          arch='${{ matrix.arch }}'
+          if [[ "$arch" == x64 ]]; then arch=x86_64; fi
+          for exe in "$app/MacOS/CastTrellis" "$tools/adb" "$tools/scrcpy"; do
+            test -x "$exe"
+            file "$exe" | grep -E "Mach-O.*$arch"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CastTrellis-macOS-${{ matrix.arch }}
+          path: release/bundled/*.zip
+          if-no-files-found: error

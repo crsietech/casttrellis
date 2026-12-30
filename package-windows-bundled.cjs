@@ -47,7 +47,11 @@ async function stageTools(staging, [distribution, extension, archiveHash]) {
 }
 
 async function main() {
-  const target = targets[process.platform + '-' + process.arch];
+  const macArch = process.env.CASTTRELLIS_MAC_ARCH;
+  if (macArch && (process.platform !== 'linux' || !['arm64', 'x64'].includes(macArch))) {
+    throw new Error('Cross-packaging requires Linux and a macOS architecture of arm64 or x64.');
+  }
+  const target = targets[macArch ? 'darwin-' + macArch : process.platform + '-' + process.arch];
   if (!target) throw new Error('No bundled build is configured for this host and architecture.');
   const isWindows = process.platform === 'win32';
   const staging = await fs.mkdtemp(path.join(os.tmpdir(), 'casttrellis-build-'));
@@ -56,6 +60,7 @@ async function main() {
     const electronDist = path.join(__dirname, 'node_modules', 'electron', 'dist');
     const config = {
       ...packageConfig,
+      ...(macArch ? { mac: { ...packageConfig.mac, identity: null } } : {}),
       directories: { ...packageConfig.directories, output: 'release/bundled' },
       extraResources: [
         ...(isWindows ? packageConfig.extraResources : []),
