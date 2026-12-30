@@ -30,6 +30,10 @@ These builds include platform-specific versions of ADB and scrcpy. The OBS nativ
 
 The [desktop builds workflow](https://github.com/crsietech/casttrellis/actions/workflows/desktop-builds.yml) builds and checks the packages on each host. macOS workflow builds are unsigned. On Linux, your distribution may require Android USB device rules to grant ADB access to the phone.
 
+## Remove a portable or downloaded app
+
+In **Settings → Uninstall CastTrellis**, show the app in your file manager, then quit CastTrellis. On macOS, move CastTrellis.app to the Trash. On Linux, delete the AppImage. On Windows, delete the portable EXE or extracted app folder after saving any recordings from it.
+
 ## Pair and connect your phone
 
 1. Connect the PC and phone to the same local network. Wireless debugging requires Android 11 or newer.

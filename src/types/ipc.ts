@@ -145,6 +145,7 @@ export interface AppSettings {
 
 export interface SystemStatus {
   platform: string;
+  uninstallMode?: 'windows' | 'portable' | 'mac' | 'appimage';
   adbAvailable: boolean;
   adbPath: string;
   adbVersion: string;

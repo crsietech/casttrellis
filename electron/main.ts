@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { app, BrowserWindow, dialog, ipcMain, shell } from 'electron';
 import path from 'node:path';
 import { APP_NAME, CRSIE_WEBSITE, CRSIE_CONTACT_URL } from '../src/branding';
@@ -162,6 +163,7 @@ async function getSystemStatus(): Promise<SystemStatus> {
 
   return {
     platform: process.platform,
+    uninstallMode: uninstallMode(),
     adbAvailable: Boolean(adbPath),
     adbPath: adbPath ?? '',
     adbVersion,
@@ -171,6 +173,16 @@ async function getSystemStatus(): Promise<SystemStatus> {
     scrcpyVersion,
     localSubnets: getLocalSubnets(),
   };
+}
+
+function uninstallMode(): SystemStatus['uninstallMode'] {
+  if (!app.isPackaged) return;
+  if (process.platform === 'win32') {
+    const uninstaller = path.join(path.dirname(process.execPath), 'Uninstall CastTrellis.exe');
+    return !process.env.PORTABLE_EXECUTABLE_FILE && existsSync(uninstaller) ? 'windows' : 'portable';
+  }
+  if (process.platform === 'darwin') return 'mac';
+  if (process.platform === 'linux' && process.env.APPIMAGE) return 'appimage';
 }
 
 function setupAutoReconnect(): void {
@@ -235,8 +247,18 @@ function registerIpcHandlers(): void {
   ipcMain.handle('system:getStatus', async () => getSystemStatus());
 
   ipcMain.handle('settings:openUninstall', async () => {
-    if (process.platform !== 'win32') throw new Error('Windows only');
-    await shell.openExternal('ms-settings:appsfeatures');
+    switch (uninstallMode()) {
+      case 'windows':
+        return shell.openExternal('ms-settings:appsfeatures');
+      case 'portable':
+        return shell.showItemInFolder(process.env.PORTABLE_EXECUTABLE_FILE || process.execPath);
+      case 'mac':
+        return shell.showItemInFolder(path.resolve(process.execPath, '../../..'));
+      case 'appimage':
+        return shell.showItemInFolder(process.env.APPIMAGE!);
+      default:
+        throw new Error('Unsupported application package');
+    }
   });
   ipcMain.handle('settings:get', () => loadSettings());
 

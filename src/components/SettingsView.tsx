@@ -2,6 +2,13 @@ import React, { useEffect, useState } from 'react';
 import { FolderOpen, Save, CheckCircle2 } from 'lucide-react';
 import type { AppSettings, SystemStatus } from '../types/ipc';
 
+const uninstallOptions = {
+  windows: ['Open Windows uninstall settings', 'Close CastTrellis after opening Windows Settings. Find CastTrellis in the app list and choose Uninstall.'],
+  portable: ['Show in File Explorer', 'Close CastTrellis and delete the portable EXE or the extracted app folder. Save any recordings in that folder first.'],
+  mac: ['Show in Finder', 'Quit CastTrellis, then move CastTrellis.app to the Trash.'],
+  appimage: ['Show AppImage in file manager', 'Quit CastTrellis, then delete the CastTrellis AppImage.'],
+};
+
 interface SettingsViewProps {
   settings: AppSettings;
   systemStatus: SystemStatus | null;
@@ -15,6 +22,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   onSaveSettings,
   onSelectExecutable,
 }) => {
+  const uninstall = systemStatus?.uninstallMode && uninstallOptions[systemStatus.uninstallMode];
   const [draft, setDraft] = useState<AppSettings>(settings);
   const [portsInput, setPortsInput] = useState(settings.scanPorts.join(', '));
   const [savedBanner, setSavedBanner] = useState(false);
@@ -234,12 +242,11 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </button>
         </div>
       </form>
-      {systemStatus?.platform === 'win32' && (
+      {uninstall && (
         <section className="mt-6 border-t border-slate-200 pt-4">
           <h3 className="text-sm font-semibold text-slate-900">Uninstall CastTrellis</h3>
           <p className="mt-1 text-sm text-slate-600">
-            Open Windows Settings, close CastTrellis, then find CastTrellis in the app list and choose Uninstall.
-            For a portable copy, close the app and delete its extracted folder.
+            {uninstall[1]}
           </p>
           <button
             type="button"
@@ -253,11 +260,13 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
               }
             }}
           >
-            Open Windows uninstall settings
+            {uninstall[0]}
           </button>
           {uninstallError && (
             <p role="alert" className="mt-2 text-sm text-red-700">
-              Could not open Settings. Press Win + I and select Apps, then Installed apps or Apps &amp; features.
+              {systemStatus?.uninstallMode === 'windows'
+                ? 'Press Win + I and select Apps, then Installed apps or Apps & features.'
+                : 'Could not show the app. Open its download or installation folder manually.'}
             </p>
           )}
         </section>

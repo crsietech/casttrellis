@@ -1,6 +1,6 @@
 {
   "name": "wireless-debug-connect",
-  "version": "1.0.5",
+  "version": "1.0.6",
   "description": "CastTrellis by CRSIE brings Android mirroring and camera streaming to Windows.",
   "main": "dist-electron/main.cjs",
   "author": {
