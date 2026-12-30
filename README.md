@@ -2,7 +2,7 @@
 
 CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mirrors and records the screen, and sends phone camera video to OBS Studio.
 
-**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.5/CastTrellis-1.0.5-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
+**[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.6/CastTrellis-1.0.6-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
 
 ## Install on Windows
 
@@ -10,17 +10,17 @@ CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mi
 2. If you downloaded a bundled build, CastTrellis detects ADB and scrcpy automatically. The tools are available offline after installation.
 3. If your build requires external tools, extract the [official scrcpy Windows x64 ZIP](https://github.com/Genymobile/scrcpy/releases). If detection fails, select both executables in CastTrellis **Settings** and save.
 
-For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.5/CastTrellis-1.0.5-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
+For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.6/CastTrellis-1.0.6-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
 
 ## Uninstall on Windows
 
 In CastTrellis, go to **Settings → Uninstall CastTrellis → Open Windows uninstall settings**. Close CastTrellis, find it in the Windows app list, and select **Uninstall**. Opening the list alone leaves the app installed.
 
-For a portable copy, close CastTrellis and delete its extracted folder. Move any recordings you saved there first.
+For portable copies, follow the file removal instructions below.
 
 ## macOS and Linux builds
 
-Download the package for your computer under [CastTrellis v1.0.5 release assets](https://github.com/crsietech/casttrellis/releases/tag/v1.0.5).
+Download the package for your computer under [CastTrellis v1.0.6 release assets](https://github.com/crsietech/casttrellis/releases/tag/v1.0.6).
 
 - **macOS Apple Silicon:** Extract the arm64 ZIP and open CastTrellis.
 - **macOS Intel:** Extract the x64 ZIP and open CastTrellis.
@@ -28,7 +28,7 @@ Download the package for your computer under [CastTrellis v1.0.5 release assets]
 
 These builds include platform-specific versions of ADB and scrcpy. The OBS native plugin and virtual camera require Windows.
 
-The [desktop builds workflow](https://github.com/crsietech/casttrellis/actions/workflows/desktop-builds.yml) builds and checks the packages on each host. macOS workflow builds are unsigned. On Linux, your distribution may require Android USB device rules to grant ADB access to the phone.
+The [desktop builds workflow](https://github.com/crsietech/casttrellis/actions/workflows/desktop-builds.yml) builds and checks the packages on each host. The unsigned macOS ZIPs for v1.0.6 were [cross-packaged on Linux](https://github.com/crsietech/casttrellis/actions/runs/52769146877). Archive checks verified architecture and executable permissions. Native macOS launch testing is still needed. On Linux, your distribution may require Android USB device rules to grant ADB access to the phone.
 
 ## Remove a portable or downloaded app
 
