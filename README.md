@@ -4,6 +4,14 @@ CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mi
 
 **[Download the Windows x64 setup EXE](https://github.com/crsietech/casttrellis/releases/download/v1.0.6/CastTrellis-1.0.6-Windows-x64-Setup.exe)** · [All releases](https://github.com/crsietech/casttrellis/releases)
 
+## Screenshots
+
+| Dashboard | Pair & Connect Device |
+| --- | --- |
+| [![Dashboard showing device discovery, ADB and scrcpy status](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png) | [![Wireless pairing and connection forms with the six-digit code option selected](docs/screenshots/pair-device.png)](docs/screenshots/pair-device.png) |
+| **Screen Mirroring** | **Camera Streaming** |
+| [![Screen resolution, bitrate, frame rate and recording options](docs/screenshots/screen-mirroring.png)](docs/screenshots/screen-mirroring.png) | [![Camera selection, streaming settings and preview](docs/screenshots/camera-streaming.png)](docs/screenshots/camera-streaming.png) |
+
 ## Install on Windows
 
 1. On Windows 10 or 11 (64-bit), download and run the setup EXE. It installs CastTrellis for your Windows user and opens the app. The setup EXE is unsigned, so Windows may show a publisher warning.
