@@ -232,6 +232,7 @@ export interface DiagnosticIssue {
 }
 
 export interface WirelessDebugAPI {
+  openUninstallSettings: () => Promise<void>;
   getSystemStatus: () => Promise<SystemStatus>;
   getSettings: () => Promise<AppSettings>;
   saveSettings: (settings: AppSettings) => Promise<OperationResult<AppSettings>>;

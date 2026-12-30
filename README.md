@@ -12,6 +12,12 @@ CastTrellis by [CRSIE](https://crsie.com/) pairs Android phones with Windows, mi
 
 For a portable copy, download the [Windows x64 ZIP](https://github.com/crsietech/casttrellis/releases/download/v1.0.5/CastTrellis-1.0.5-Windows-x64-CRSIE.zip), extract the entire archive, and open `CastTrellis.exe` from the extracted folder.
 
+## Uninstall on Windows
+
+In CastTrellis, go to **Settings → Uninstall CastTrellis → Open Windows uninstall settings**. Close CastTrellis, find it in the Windows app list, and select **Uninstall**. Opening the list alone leaves the app installed.
+
+For a portable copy, close CastTrellis and delete its extracted folder. Move any recordings you saved there first.
+
 ## macOS and Linux builds
 
 Download the package for your computer under [CastTrellis v1.0.5 release assets](https://github.com/crsietech/casttrellis/releases/tag/v1.0.5).

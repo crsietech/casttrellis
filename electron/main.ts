@@ -234,6 +234,10 @@ function setupAutoReconnect(): void {
 function registerIpcHandlers(): void {
   ipcMain.handle('system:getStatus', async () => getSystemStatus());
 
+  ipcMain.handle('settings:openUninstall', async () => {
+    if (process.platform !== 'win32') throw new Error('Windows only');
+    await shell.openExternal('ms-settings:appsfeatures');
+  });
   ipcMain.handle('settings:get', () => loadSettings());
 
   ipcMain.handle('settings:save', (_event, nextSettings: AppSettings) => {

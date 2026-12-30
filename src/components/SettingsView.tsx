@@ -18,6 +18,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
   const [draft, setDraft] = useState<AppSettings>(settings);
   const [portsInput, setPortsInput] = useState(settings.scanPorts.join(', '));
   const [savedBanner, setSavedBanner] = useState(false);
+  const [uninstallError, setUninstallError] = useState(false);
 
   useEffect(() => {
     setDraft(settings);
@@ -233,6 +234,34 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
           </button>
         </div>
       </form>
+      {systemStatus?.platform === 'win32' && (
+        <section className="mt-6 border-t border-slate-200 pt-4">
+          <h3 className="text-sm font-semibold text-slate-900">Uninstall CastTrellis</h3>
+          <p className="mt-1 text-sm text-slate-600">
+            Open Windows Settings, close CastTrellis, then find CastTrellis in the app list and choose Uninstall.
+            For a portable copy, close the app and delete its extracted folder.
+          </p>
+          <button
+            type="button"
+            className="mt-3 rounded-lg border border-red-300 px-4 py-2 text-sm font-medium text-red-700 hover:bg-red-50"
+            onClick={async () => {
+              setUninstallError(false);
+              try {
+                await window.wirelessDebug.openUninstallSettings();
+              } catch {
+                setUninstallError(true);
+              }
+            }}
+          >
+            Open Windows uninstall settings
+          </button>
+          {uninstallError && (
+            <p role="alert" className="mt-2 text-sm text-red-700">
+              Could not open Settings. Press Win + I and select Apps, then Installed apps or Apps &amp; features.
+            </p>
+          )}
+        </section>
+      )}
     </div>
   );
 };

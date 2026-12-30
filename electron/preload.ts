@@ -14,6 +14,7 @@ import type {
 } from '../src/types/ipc';
 
 const api: WirelessDebugAPI = {
+  openUninstallSettings: () => ipcRenderer.invoke('settings:openUninstall'),
   getSystemStatus: () => ipcRenderer.invoke('system:getStatus'),
   getSettings: () => ipcRenderer.invoke('settings:get'),
   saveSettings: (settings: AppSettings) => ipcRenderer.invoke('settings:save', settings),
